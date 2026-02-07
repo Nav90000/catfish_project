@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Catfish Detector</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+      }
+    }
+  </script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <h1>AI Catfish Detector</h1>
+      <p>Upload a profile photo to verify its authenticity.</p>
+    </header>
+
+    <section id="upload-section" aria-live="polite">
+      <!-- Profile Photo Uploader -->
+      <div class="upload-container">
+        <label for="profile-file-input" id="profile-drop-zone" role="button" tabindex="0" aria-label="Profile photo upload area. Drag and drop an image or click to select.">
+          <div class="drop-zone-prompt">
+            <p><strong>Profile Photo</strong><br>Drag & drop, or click to select</p>
+          </div>
+          <div class="drop-zone-preview hidden">
+            <img src="" alt="Profile photo preview" id="profile-upload-preview">
+            <button class="remove-file-button" data-type="profile" aria-label="Remove profile photo">&times;</button>
+          </div>
+          <input type="file" id="profile-file-input" accept="image/*" hidden>
+        </label>
+      </div>
+
+      <div class="optional-input">
+        <label for="instagram-input" class="sr-only">Instagram Username (Optional)</label>
+        <input type="text" id="instagram-input" placeholder="Optional: Enter Instagram Username">
+      </div>
+      
+      <button id="analyze-button" class="button-primary" disabled>Analyze</button>
+      <p class="disclaimer">Images are not stored. Analysis is performed by an AI and is not guaranteed to be accurate.</p>
+    </section>
+
+    <section id="loading-section" class="hidden" aria-live="assertive" aria-busy="true">
+      <div class="spinner"></div>
+      <p id="loading-text">Analyzing image...</p>
+    </section>
+
+    <section id="results-section" class="hidden" aria-live="polite">
+      <div class="results-layout">
+        <div class="score-card">
+          <h2>Catfish Score</h2>
+          <div class="score-gauge" role="meter" aria-valuemin="1" aria-valuemax="10" aria-valuenow="0">
+            <span id="final-score">0</span>
+          </div>
+          <p id="score-interpretation">Low Likelihood</p>
+        </div>
+        <div class="image-preview-card">
+          <h3>Profile Photo</h3>
+          <img id="profile-image-preview" src="" alt="Uploaded profile photo for analysis">
+        </div>
+      </div>
+      
+      <h3>Analysis Breakdown</h3>
+      <div class="breakdown-grid">
+        <div class="breakdown-card" id="authenticity-card">
+          <h4>Image Authenticity</h4>
+          <p class="score" id="authenticity-score" aria-label="Authenticity Score">0</p>
+          <p class="reason" id="authenticity-reason"></p>
+        </div>
+        <div class="breakdown-card" id="ai-card">
+          <h4>AI / Deepfake</h4>
+          <p class="score" id="ai-score" aria-label="AI and Deepfake Score">0</p>
+          <p class="reason" id="ai-reason"></p>
+        </div>
+        <div class="breakdown-card" id="manipulation-card">
+          <h4>Manipulation Signs</h4>
+          <p class="score" id="manipulation-score" aria-label="Manipulation Signs Score">0</p>
+          <p class="reason" id="manipulation-reason"></p>
+        </div>
+      </div>
+
+      <button id="reset-button" class="button-primary">Analyze Another Image</button>
+    </section>
+    
+    <section id="error-section" class="hidden" role="alert">
+      <h3>An Error Occurred</h3>
+      <p id="error-message">Could not analyze the image. Please try again.</p>
+      <button id="error-reset-button" class="button-primary">Try Again</button>
+    </section>
+
+  </main>
+  <script type="module" src="index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

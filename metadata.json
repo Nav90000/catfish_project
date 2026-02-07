@@ -1,0 +1,4 @@
+{
+  "name": "AI Catfish Detector",
+  "description": "Analyzes a profile photo to provide a 'Catfish Score' based on AI-driven forensic analysis of its authenticity, manipulation, and potential AI generation."
+}
